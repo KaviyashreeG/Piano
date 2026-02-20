@@ -1,24 +1,37 @@
 body {
     text-align: center;
-    background: linear-gradient(180deg, #eef2f7 0%, #dbe3ee 100%);
-    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     margin: 0;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f8fafc;
 }
 
 h1 {
-    margin-top: 24px;
-}
-
-p {
-    margin-top: 8px;
-    color: #334155;
+    margin: 0 0 40px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(to bottom, #fff, #94a3b8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
 }
 
 .piano {
     position: relative;
-    width: 574px;
-    margin: 40px auto 0;
+    padding: 30px;
+    background: #111;
+    border-radius: 12px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 0 10px rgba(255, 255, 255, 0.1);
+    border: 1px solid #333;
 }
 
 .white-keys {
@@ -26,46 +39,89 @@ p {
 }
 
 .white {
-    width: 80px;
-    height: 250px;
-    margin: 2px;
-    background: white;
-    border: 2px solid black;
-    font-size: 18px;
-    font-weight: bold;
+    position: relative;
+    width: 70px;
+    height: 280px;
+    margin: 0 1px;
+    background: linear-gradient(to bottom, #eee 0%, #fff 4%, #fff 92%, #ccc 100%);
+    border: 1px solid #ccc;
+    border-radius: 0 0 6px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
     cursor: pointer;
-    border-radius: 0 0 8px 8px;
-    transition: 0.1s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 20px;
+    transition: all 0.1s ease;
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.8),
+        0 4px 6px rgba(0, 0, 0, 0.2);
+    user-select: none;
+    outline: none;
 }
 
-.white.active {
-    background: #d9ecff;
+.white:hover {
+    background: linear-gradient(to bottom, #ddd 0%, #fff 8%, #fff 90%, #bbb 100%);
+}
+
+.white.active,
+.white:active {
+    height: 278px;
+    margin-top: 2px;
+    background: linear-gradient(to bottom, #fff 0%, #ebebeb 80%, #ddd 100%);
+    box-shadow:
+        inset 0 5px 10px rgba(0, 0, 0, 0.1),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+    color: #64748b;
 }
 
 .black-keys {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 160px;
-    /* pointer-events: none; */
+    top: 30px;
+    left: 31px;
+    /* Adjust to align with white keys gap */
+    width: calc(100% - 62px);
+    height: 0;
+    pointer-events: none;
 }
 
 .black {
     position: absolute;
-    width: 52px;
-    height: 160px;
-    background: #111827;
-    color: #f8fafc;
-    border: 2px solid #020617;
-    border-radius: 0 0 8px 8px;
-    font-size: 14px;
-    font-weight: bold;
+    width: 44px;
+    height: 170px;
+    background: linear-gradient(to bottom, #333 0%, #000 10%, #000 90%, #333 100%);
+    color: #475569;
+    border: 1px solid #000;
+    border-radius: 0 0 4px 4px;
+    font-size: 11px;
+    font-weight: 700;
     cursor: pointer;
-    z-index: 2;
+    z-index: 10;
     pointer-events: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 15px;
+    transition: all 0.1s ease;
+    box-shadow:
+        inset 0 -1px 2px rgba(255, 255, 255, 0.2),
+        0 10px 15px rgba(0, 0, 0, 0.4);
+    user-select: none;
+    outline: none;
 }
 
-.black.active {
-    background: #374151;
+.black:hover {
+    background: linear-gradient(to bottom, #444 0%, #111 10%, #111 90%, #444 100%);
+}
+
+.black.active,
+.black:active {
+    height: 168px;
+    background: linear-gradient(to bottom, #000 0%, #222 100%);
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.1),
+        0 4px 6px rgba(0, 0, 0, 0.4);
+    color: #94a3b8;
 }
